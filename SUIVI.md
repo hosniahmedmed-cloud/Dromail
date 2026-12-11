@@ -34,3 +34,4 @@
 - Alertes Telegram testées en vrai (reçues). À la demande du propriétaire : plus aucun contenu ni signature de lettre dans les alertes, seulement le type, le pays et les chiffres.
 - Alertes Telegram simplifiées à la demande du propriétaire : seulement le type et le drapeau du pays (plus de chiffres).
 - Mails de surveillance arrêtés à la demande du propriétaire : toutes les alertes passent par Telegram. Relevé horaire désactivé (réactivable).
+- Relevé horaire réactivé, mail uniquement en cas de problème sérieux (site ou API en panne, puis retour).
