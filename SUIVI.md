@@ -28,3 +28,4 @@
 - Contrôle : le site répond sur https://dromail.netlify.app (renommage fait) ; l'ancienne adresse creative-flan-f28559 renvoie 404.
 - /api/stats : 4 lettres, 4 en route, 1 pays. /api/config : traduction désactivée (pas de clé DeepL), pas de pub.
 - Pioche de test (jeton testadmin) : aucune lettre disponible pour un nouveau lecteur (les 4 lettres sont sans doute en main ou réservées à un autre pays) ; rien n'a été modifié.
+- Surveillance par mail activée : relevé toutes les heures (à hh:29), mail au propriétaire seulement si stats, disponibilité du site ou code changent. Mail d'état de départ envoyé.
