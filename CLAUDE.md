@@ -6,7 +6,7 @@ toujours en français, simplement, sans jargon. Son objectif : un site qui march
 ## Le site
 - Concept : un inconnu écrit une lettre anonyme, un autre la pioche, la lit, répond ou la fait suivre.
   Style crayon / papier / nostalgie. Emblème : un dromadaire qui porte le courrier.
-- En ligne : https://creative-flan-f28559.netlify.app (à renommer en https://dromail.netlify.app — tester les deux).
+- En ligne : https://dromail.netlify.app (renommé le 11 déc. ; l'ancienne adresse creative-flan-f28559 ne répond plus).
 - Code : GitHub `hosniahmedmed-cloud/Dromail`, branche `main`. Chaque push sur `main` redéploie Netlify automatiquement.
 - Hébergement : Netlify (gratuit). Données : Netlify Blobs, store `dromail`, clé `lettres` (un seul JSON).
 
@@ -45,7 +45,7 @@ toujours en français, simplement, sans jargon. Son objectif : un site qui march
 
 ## Où en est le projet (11 déc. 2026)
 - En ligne et testé (pioche, sauvegarde, pays, page de partage, image X, sponsor). Phase de **tests** : pas de lancement public encore.
-- À faire : renommer le projet Netlify en `dromail` ; clé DeepL (traduction) ; mentions légales / CGU / confidentialité
+- À faire : clé DeepL (traduction) ; mentions légales / CGU / confidentialité
   (nom + email du propriétaire manquants) ; remise à zéro des lettres de test avant lancement ; posts X de lancement.
 - Proposé mais en attente d'accord (« pas pour l'instant ») : filtre anti-liens/numéros/pseudos, page de modération,
   polices auto-hébergées (RGPD), en-têtes de sécurité, anti-spam renforcé.

@@ -23,3 +23,8 @@
 - Site public : https://creative-flan-f28559.netlify.app (à renommer en dromail.netlify.app)
 - Hébergement gratuit : fonction Netlify + Netlify Blobs. Testé en ligne : pioche, sauvegarde, pays, page /l/, image de partage, sponsor.
 - Reste à faire : clé DeepL (traduction), renommer le projet, mentions légales, posts X.
+
+## 11 déc. — Prise de fonctions de l'agent admin
+- Contrôle : le site répond sur https://dromail.netlify.app (renommage fait) ; l'ancienne adresse creative-flan-f28559 renvoie 404.
+- /api/stats : 4 lettres, 4 en route, 1 pays. /api/config : traduction désactivée (pas de clé DeepL), pas de pub.
+- Pioche de test (jeton testadmin) : aucune lettre disponible pour un nouveau lecteur (les 4 lettres sont sans doute en main ou réservées à un autre pays) ; rien n'a été modifié.
