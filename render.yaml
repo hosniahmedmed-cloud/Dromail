@@ -1,0 +1,25 @@
+# Déploiement en un clic sur Render (Blueprint)
+services:
+  - type: web
+    name: dromail
+    runtime: node
+    plan: starter            # le disque persistant demande au moins "starter" (~7 $/mois)
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/stats
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_FILE
+        value: /data/lettres.json
+      - key: ADMIN_KEY
+        generateValue: true  # clé secrète générée par Render (stats sponsors)
+      - key: DEEPL_API_KEY
+        sync: false          # à coller dans Render (gratuit jusqu'à 500 000 caractères/mois)
+      - key: PUBLIC_URL
+        sync: false          # ex. https://dromail.com (laisser vide au début)
+    disk:
+      name: lettres
+      mountPath: /data
+      sizeGB: 1
