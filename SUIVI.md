@@ -32,3 +32,4 @@
 - Alertes Telegram ajoutées au site (nouvelle lettre, réponse, signalement). Inactives tant que TELEGRAM_BOT_TOKEN et TELEGRAM_CHAT_ID ne sont pas mis dans Netlify. Testé en local avec un faux Telegram.
 - Redéploiement lancé par l'agent pour activer les réglages Telegram ajoutés dans Netlify par le propriétaire.
 - Alertes Telegram testées en vrai (reçues). À la demande du propriétaire : plus aucun contenu ni signature de lettre dans les alertes, seulement le type, le pays et les chiffres.
+- Alertes Telegram simplifiées à la demande du propriétaire : seulement le type et le drapeau du pays (plus de chiffres).
