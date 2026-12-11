@@ -32,6 +32,7 @@ Structure : `dromail.js` = cœur du site, `server.js` = lancement classique, `ne
 | Variable | Rôle |
 |---|---|
 | `DEEPL_API_KEY` | Traduction automatique (DeepL, ~30 langues, offre gratuite 500 000 caractères/mois). |
+| `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` | Alertes Telegram au propriétaire : nouvelle lettre, nouvelle réponse, lettre signalée. |
 | `GOOGLE_TRANSLATE_KEY` | Traduction pour les autres langues (Google Cloud Translation, 100+ langues). Les deux peuvent coexister. |
 | `ADSENSE_CLIENT` / `ADSENSE_SLOT` | Petites annonces Google AdSense (discrètes, voir plus bas). |
 | `ADMIN_KEY` | Accès aux statistiques des sponsors : `/api/admin/sponsors?key=...` |

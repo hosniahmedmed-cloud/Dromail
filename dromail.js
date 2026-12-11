@@ -23,6 +23,8 @@ const TRANSLATE_MOCK = !!process.env.TRANSLATE_MOCK;
 const ADSENSE_CLIENT = process.env.ADSENSE_CLIENT || '';
 const ADSENSE_SLOT = process.env.ADSENSE_SLOT || '';
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
+const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
+const TG_CHAT = process.env.TELEGRAM_CHAT_ID || '';
 const MAX_TRAVELS = 8, MAX_LEN = 3000;
 
 // ---------- Stockage ----------
@@ -248,6 +250,22 @@ function canWrite(req, res) {
   return true;
 }
 
+// ---------- Alertes Telegram pour le propriétaire ----------
+// Actif seulement si TELEGRAM_BOT_TOKEN et TELEGRAM_CHAT_ID sont définis. Ne bloque jamais le site :
+// délai maximum 2,5 s, toute erreur est ignorée.
+async function notify(text) {
+  if (!TG_TOKEN || !TG_CHAT) return;
+  try {
+    await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: TG_CHAT, text: text.slice(0, 1000), disable_web_page_preview: true }),
+      signal: AbortSignal.timeout(2500),
+    });
+  } catch { /* l'alerte est facultative */ }
+}
+const excerpt = (b) => b.length > 140 ? b.slice(0, 140) + '…' : b;
+const tally = () => `Total : ${db.letters.length} lettres · en route : ${db.letters.filter(l => l.status === 'pool' || l.status === 'held').length}`;
+
 // ---------- API ----------
 app.get('/api/config', (_req, res) => res.json({
   adsense: ADSENSE_CLIENT ? { client: ADSENSE_CLIENT, slot: ADSENSE_SLOT } : null,
@@ -271,6 +289,7 @@ app.post('/api/letters', auth, tx(async (req, res) => {
   const l = newLetter({ from: req.token, body, signature, shareable: req.body.shareable, country, scope, lang: langOf(req).lang });
   db.letters.push(l); save();
   await commit();
+  await notify(`🐪 Nouvelle lettre ${flag(country)} (${scope === 'local' ? 'locale' : 'monde'})\n« ${excerpt(body)} »\n— ${signature}\n\n${tally()}`);
   res.json({ ok: true, letter: { id: l.id, body, signature, shareable: l.shareable } });
 }));
 
@@ -315,6 +334,7 @@ app.post('/api/letters/:id/reply', auth, tx(async (req, res) => {
   const r = l.from === 'maison' ? newLetter(common) : newLetter({ ...common, to: l.from, replyTo: l.id });
   db.letters.push(r); save();
   await commit();
+  await notify(`✉️ Nouvelle réponse ${flag(r.country)}\n« ${excerpt(body)} »\n— ${signature}\n\n${tally()}`);
   res.json({ ok: true, letter: { id: r.id, body, signature, shareable: r.shareable } });
 }));
 app.post('/api/letters/:id/pass', auth, tx(async (req, res) => {
@@ -329,7 +349,9 @@ app.post('/api/letters/:id/report', auth, tx(async (req, res) => {
   l.reports++;
   if (l.to === req.token) l.status = 'removed';
   else { l.holder = null; l.status = l.reports >= 2 ? 'removed' : 'pool'; }
-  save(); await commit(); res.json({ ok: true });
+  save(); await commit();
+  await notify(`🚩 Lettre signalée (${l.reports} signalement${l.reports > 1 ? 's' : ''}${l.status === 'removed' ? ', retirée' : ''})\n« ${excerpt(l.body)} »\nId : ${l.id}`);
+  res.json({ ok: true });
 }));
 
 // ---------- Pages publiques des lettres partagées (pour X) ----------
