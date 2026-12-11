@@ -8,7 +8,7 @@
   NODE_VERSION = "22"
 
 [functions]
-  node_bundler = "nft"   # pas de ré-empaquetage : les fichiers restent tels quels
+  node_bundler = "esbuild"   # tout le code est réuni dans un seul fichier
   included_files = ["assets/**", "sponsors.json", "node_modules/@resvg/**"]
 
 # Les routes /api, /go, /og et /l sont déclarées dans netlify/functions/api.mjs (config.path).

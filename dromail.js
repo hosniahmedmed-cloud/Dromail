@@ -12,8 +12,9 @@ app.use(express.json({ limit: '20kb' }));
 
 // ---------- Réglages (variables d'environnement) ----------
 // Dossier du site : à côté de ce fichier, ou à la racine de la fonction une fois empaquetée sur Netlify.
-const ROOT = [__dirname, process.env.LAMBDA_TASK_ROOT, process.cwd()].filter(Boolean)
-  .find(d => fs.existsSync(path.join(d, 'assets', 'camel-art.svgpart'))) || __dirname;
+const HERE = typeof __dirname === 'string' ? __dirname : process.cwd(); // __dirname absent une fois empaqueté
+const ROOT = [HERE, process.env.LAMBDA_TASK_ROOT, process.cwd()].filter(Boolean)
+  .find(d => fs.existsSync(path.join(d, 'assets', 'camel-art.svgpart'))) || HERE;
 const DATA = process.env.DATA_FILE || path.join(ROOT, 'data', 'lettres.json');
 const SPONSORS_FILE = process.env.SPONSORS_FILE || path.join(ROOT, 'sponsors.json');
 const DEEPL_KEY = process.env.DEEPL_API_KEY || '';
