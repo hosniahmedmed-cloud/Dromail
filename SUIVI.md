@@ -18,3 +18,8 @@
 ## Relancer le site
     npm install
     npm start
+
+## 11 déc. — En ligne sur Netlify
+- Site public : https://creative-flan-f28559.netlify.app (à renommer en dromail.netlify.app)
+- Hébergement gratuit : fonction Netlify + Netlify Blobs. Testé en ligne : pioche, sauvegarde, pays, page /l/, image de partage, sponsor.
+- Reste à faire : clé DeepL (traduction), renommer le projet, mentions légales, posts X.
