@@ -1,3 +1,5 @@
+// Cœur de la fonction Netlify : empaqueté avec toutes ses dépendances par « npm run build:netlify »
+// vers netlify/functions/api/core.mjs (non versionné). Le point d'entrée est netlify/functions/api/api.mjs.
 // Dromail sur Netlify : toutes les routes dynamiques (/api, /go, /og, /l) passent par cette fonction.
 // Les lettres sont stockées dans Netlify Blobs (gratuit, rien à configurer), en lecture « forte »
 // pour que chaque visiteur voie toujours les dernières lettres.
@@ -9,7 +11,7 @@ const { app, useBlobStore } = dromail;
 const run = serverless(app, { binary: ['image/png'] });
 let ready = false;
 
-export default async (req, context) => {
+export async function handle(req, context) {
   if (!ready) { useBlobStore(getStore('dromail')); ready = true; }
   const url = new URL(req.url);
   const headers = Object.fromEntries(req.headers);
@@ -32,6 +34,4 @@ export default async (req, context) => {
   for (const [k, vs] of Object.entries(r.multiValueHeaders || {})) for (const v of vs) out.append(k, String(v));
   const body = r.body == null || r.statusCode === 204 || r.statusCode === 304 ? null : Buffer.from(r.body, r.isBase64Encoded ? 'base64' : 'utf8');
   return new Response(body, { status: r.statusCode, headers: out });
-};
-
-export const config = { path: ['/api/*', '/go/*', '/og/*', '/l/*'] };
+}

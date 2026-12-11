@@ -1,2 +1,4 @@
 node_modules/
 data/
+netlify/functions/api/core.mjs
+.netlify/

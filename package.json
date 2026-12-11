@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:netlify": "esbuild netlify/src/core.mjs --bundle --platform=node --format=esm --target=node22 --log-level=warning --banner:js=\"import {createRequire as __dmCR} from 'module'; globalThis.require ??= __dmCR(import.meta.url);\" --outfile=netlify/functions/api/core.mjs"
   },
   "keywords": [],
   "author": "",
@@ -19,5 +20,8 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

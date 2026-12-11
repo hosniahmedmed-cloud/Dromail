@@ -1,6 +1,6 @@
 # Dromail sur Netlify : pages statiques (public/) + une fonction pour le reste.
 [build]
-  command = "echo 'Dromail prêt'"
+  command = "npm run build:netlify"   # réunit la fonction et toutes ses dépendances en un seul fichier
   publish = "public"
   functions = "netlify/functions"
 
@@ -11,4 +11,5 @@
   node_bundler = "esbuild"   # tout le code est réuni dans un seul fichier
   included_files = ["assets/**", "sponsors.json", "node_modules/@resvg/**"]
 
-# Les routes /api, /go, /og et /l sont déclarées dans netlify/functions/api.mjs (config.path).
+# Les routes /api, /go, /og et /l sont déclarées dans netlify/functions/api/api.mjs (config.path) ;
+# son voisin core.mjs est fabriqué au déploiement à partir de netlify/src/core.mjs.
