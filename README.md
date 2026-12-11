@@ -8,7 +8,19 @@ enveloppe de l'auteur) ou la **fait suivre**. Écrire est **gratuit et illimité
     npm install
     npm start        # http://localhost:3000
 
-## Mettre en ligne (Render.com)
+## Mettre en ligne sur Netlify (gratuit) — recommandé
+
+1. Netlify → **Add new project** → **Import an existing project** → GitHub → dépôt **Dromail**.
+2. Ne rien changer aux réglages (tout est dans `netlify.toml`) → **Deploy**.
+3. *Site configuration → Environment variables* : ajouter `DEEPL_API_KEY` (traduction) et `ADMIN_KEY` (stats sponsors), puis redéployer.
+4. *Domain management* : brancher le nom de domaine.
+
+Les lettres sont stockées dans **Netlify Blobs** (aucune base à créer). Les routes `/api`, `/go`, `/og`, `/l`
+passent par `netlify/functions/api.mjs` ; le reste (`public/`) est servi par le CDN.
+Écritures conditionnelles (ETag) + lecture « forte » : pas de lettre perdue quand plusieurs personnes écrivent en même temps.
+Structure : `dromail.js` = cœur du site, `server.js` = lancement classique, `netlify/functions/api.mjs` = lancement Netlify.
+
+## Mettre en ligne (Render.com) — alternative payante
 1. Mettre ce dossier sur GitHub.
 2. Render → New → Web Service → ce dépôt. Build : `npm install` · Start : `npm start`.
 3. Ajouter un **Disk** (1 Go, monté sur `/data`) et `DATA_FILE=/data/lettres.json`
