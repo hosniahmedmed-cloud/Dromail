@@ -263,7 +263,6 @@ async function notify(text) {
     });
   } catch { /* l'alerte est facultative */ }
 }
-const excerpt = (b) => b.length > 140 ? b.slice(0, 140) + '…' : b;
 const tally = () => `Total : ${db.letters.length} lettres · en route : ${db.letters.filter(l => l.status === 'pool' || l.status === 'held').length}`;
 
 // ---------- API ----------
@@ -289,7 +288,7 @@ app.post('/api/letters', auth, tx(async (req, res) => {
   const l = newLetter({ from: req.token, body, signature, shareable: req.body.shareable, country, scope, lang: langOf(req).lang });
   db.letters.push(l); save();
   await commit();
-  await notify(`🐪 Nouvelle lettre ${flag(country)} (${scope === 'local' ? 'locale' : 'monde'})\n« ${excerpt(body)} »\n— ${signature}\n\n${tally()}`);
+  await notify(`🐪 Nouvelle lettre ${flag(country)} (${scope === 'local' ? 'locale' : 'monde'})\n${tally()}`);
   res.json({ ok: true, letter: { id: l.id, body, signature, shareable: l.shareable } });
 }));
 
@@ -334,7 +333,7 @@ app.post('/api/letters/:id/reply', auth, tx(async (req, res) => {
   const r = l.from === 'maison' ? newLetter(common) : newLetter({ ...common, to: l.from, replyTo: l.id });
   db.letters.push(r); save();
   await commit();
-  await notify(`✉️ Nouvelle réponse ${flag(r.country)}\n« ${excerpt(body)} »\n— ${signature}\n\n${tally()}`);
+  await notify(`✉️ Nouvelle réponse ${flag(r.country)}\n${tally()}`);
   res.json({ ok: true, letter: { id: r.id, body, signature, shareable: r.shareable } });
 }));
 app.post('/api/letters/:id/pass', auth, tx(async (req, res) => {
@@ -350,7 +349,7 @@ app.post('/api/letters/:id/report', auth, tx(async (req, res) => {
   if (l.to === req.token) l.status = 'removed';
   else { l.holder = null; l.status = l.reports >= 2 ? 'removed' : 'pool'; }
   save(); await commit();
-  await notify(`🚩 Lettre signalée (${l.reports} signalement${l.reports > 1 ? 's' : ''}${l.status === 'removed' ? ', retirée' : ''})\n« ${excerpt(l.body)} »\nId : ${l.id}`);
+  await notify(`🚩 Lettre signalée (${l.reports} signalement${l.reports > 1 ? 's' : ''}${l.status === 'removed' ? ', retirée' : ''})\nId : ${l.id}\n${tally()}`);
   res.json({ ok: true });
 }));
 
