@@ -1,0 +1,22 @@
+{
+  "name": "dromail",
+  "version": "1.0.0",
+  "description": "Dromail - lettres anonymes entre inconnus, partout dans le monde",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@expo-google-fonts/caveat": "^0.4.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "express": "^5.3.0",
+    "geoip-country": "^5.0.202612090753"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

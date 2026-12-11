@@ -1,0 +1,12 @@
+[
+  {
+    "id": "maison",
+    "name": "Dromail",
+    "label": "Ta marque sur ce timbre ?",
+    "url": "/#sponsor",
+    "color": "#b5302a",
+    "countries": null,
+    "weight": 1,
+    "active": true
+  }
+]

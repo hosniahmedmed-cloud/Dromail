@@ -1,0 +1,20 @@
+# Dromail — où on en est (10 décembre 2026)
+
+## Fait
+- 11 déc : accueil minimaliste, l'enveloppe à ouvrir directement (illustration retirée).
+- Site complet (server.js + public/) : lettres anonymes, réponse dans la prochaine enveloppe, faire suivre,
+  globe monde / mon pays, drapeau du pays, traduction automatique (DeepL/Google), écriture gratuite illimitée,
+  timbres sponsorisés (sponsors.json), petites annonces AdSense discrètes, partage X avec image de la lettre.
+- Logo : dromadaire en lignes (public/logo.svg, public/favicon.svg).
+- Aperçu en ligne (compte Claude requis) : https://claude.ai/artifact/1APjzrUjoEJFuR2jH6ocrM
+
+## Prochaines étapes
+1. Créer les comptes : GitHub, Render, nom de domaine (dromail.com ?), DeepL.
+2. Traduire l'interface en anglais.
+3. Écrire 20-30 lettres de départ.
+4. Remplir mentions légales + e-mail de contact.
+5. Mettre en ligne, tester avec des proches, puis lancer sur X (bio, 10 premiers posts).
+
+## Relancer le site
+    npm install
+    npm start
